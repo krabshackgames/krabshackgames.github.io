@@ -75,3 +75,13 @@
 
   var y = d.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
 })();
+
+// Back to top: the sticky header made #top a no-op, so scroll explicitly.
+document.querySelectorAll('a[href="#top"]').forEach(function (a) {
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    if (history.replaceState) history.replaceState(null, "", location.pathname);
+  });
+});
