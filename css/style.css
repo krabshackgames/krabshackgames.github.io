@@ -27,8 +27,8 @@ p{margin:0 0 1rem}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(13,10,36,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(120,100,255,.22)}
 .bar{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:1rem}
 .brand{display:flex;align-items:center;gap:.7rem;color:var(--text);text-decoration:none}
-.brand img{border-radius:10px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.brand:hover img{transform:rotate(-8deg) scale(1.08)}
+.brand img{display:block;height:52px;width:auto;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover img{transform:scale(1.04)}
 .brand-text{font-family:var(--display);font-size:1.05rem;letter-spacing:.02em}
 .brand-text b{font-weight:400;color:var(--coral)}
 .nav{display:flex;gap:.3rem;align-items:center}
@@ -216,7 +216,7 @@ h2{font-size:clamp(2rem,4.6vw,3.3rem)}
   body{font-size:1rem}
   .wrap{width:min(100% - 2rem,var(--wrap))}
   .road{grid-template-columns:1fr}
-  .brand-text{font-size:.92rem}
+  .brand img{height:42px}
   .hero-art{min-height:300px}
   .btn{width:100%;justify-content:center}
   .cta-row{flex-direction:column;align-items:stretch}
