@@ -28,7 +28,16 @@
   <link rel="preload" href="fonts/bungee-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    // Mark that JS runs (reveal sections start hidden only under html.js).
+    // If main.js never loads or fails, drop the class after 3 s so nothing stays hidden.
+    (function () {
+      var h = document.documentElement;
+      h.classList.add("js");
+      setTimeout(function () { if (!window.__ksRevealReady) h.classList.remove("js"); }, 3000);
+    })();
+  </script>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
   <div id="top" aria-hidden="true" style="position:absolute;top:0;left:0;width:1px;height:1px"></div>

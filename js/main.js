@@ -16,16 +16,61 @@
     });
   }
 
-  // Reveal on scroll
-  var items = d.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add("in"); });
+  // Reveal on scroll.
+  // Hidden state only exists under html.js (set inline in <head>). Anything that goes wrong
+  // here must leave content visible, so every path ends by adding "in".
+  var items = Array.prototype.slice.call(d.querySelectorAll(".reveal"));
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reveal = function (el) { el.classList.add("in"); };
+  var revealAll = function () { items.forEach(reveal); };
+  // An element is due once its top is above the bottom edge of the viewport (including
+  // elements scrolled past, e.g. after a jump or Back to top), with a little lead so the
+  // fade starts just before it comes into view.
+  var due = function (el) {
+    var vh = window.innerHeight || d.documentElement.clientHeight;
+    return el.getBoundingClientRect().top < vh * 1.08;
+  };
+  var sweep = function () {
+    var left = 0;
+    items.forEach(function (el) {
+      if (el.classList.contains("in")) return;
+      if (due(el)) reveal(el); else left++;
+    });
+    return left;
+  };
+  try {
+    if (reduce || !("IntersectionObserver" in window)) {
+      revealAll();
+    } else {
+      var ticking = false;
+      var onScroll = function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () { ticking = false; if (sweep() === 0) stop(); });
+      };
+      var io = new IntersectionObserver(function () { onScroll(); }, {
+        threshold: 0,
+        rootMargin: "0px 0px 8% 0px"
+      });
+      var stop = function () {
+        io.disconnect();
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+      };
+      items.forEach(function (el) { io.observe(el); });
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      window.addEventListener("hashchange", onScroll);
+      window.addEventListener("pageshow", onScroll);
+      // Items already on screen at load fade in gently on the next frame.
+      requestAnimationFrame(function () { requestAnimationFrame(sweep); });
+    }
+  } catch (e) {
+    revealAll();
   }
+  window.__ksRevealReady = true;
+  // Safety net: if nothing revealed an item after 2.5 s, show it.
+  setTimeout(revealAll, 2500);
 
   // Gallery arrows (strips stay scrollable and keyboard-focusable without them)
   d.querySelectorAll("[data-gallery]").forEach(function (g) {
