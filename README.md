@@ -12,4 +12,4 @@ Plain static site: HTML, CSS, a little JS. No build step, no dependencies, no pa
 3. Colony Golf GitHub link points at the krabshackgames org (public repo).
 
 ## Rules this site follows
-Studio name is "Krab Shack Games". Founder is just "Krab". No real name, last name, location, or personal social handles. No stats we can't verify. Only link public pages (no private drafts).
+Studio name is "Krab Shack Studios" (the umbrella brand); "Krab Shack Games" is the games label under it. Founder is just "Krab". No real name, last name, location, or personal social handles. No stats we can't verify. Only link public pages (no private drafts).
