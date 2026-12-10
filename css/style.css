@@ -231,3 +231,5 @@ h2{font-size:clamp(2rem,4.6vw,3.3rem)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
 }
+.eyebrow-logo{display:block;height:64px;width:auto;margin:0 0 .9rem}
+@media (max-width:620px){.eyebrow-logo{height:50px}}
