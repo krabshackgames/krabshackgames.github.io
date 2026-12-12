@@ -1,15 +1,10 @@
-# Krab Shack Games site
+# Krab Shack Studios site (redirect)
 
-Plain static site: HTML, CSS, a little JS. No build step, no dependencies, no paid tools or fonts.
+The Krab Shack Studios website moved to **https://krabshackstudios.github.io/** (repo `krabshackstudios/krabshackstudios.github.io`).
 
-- Preview locally: `python3 -m http.server 8080` in this folder, then open http://localhost:8080
-- Deploy: repo `krabshackgames/krabshackgames.github.io`, GitHub Pages from `main` / (root). Needs the repo to be public on the free plan.
-- `tools/make_assets.py` regenerates the optimized images and font subsets from the game folders on the build box. It is not needed to host the site.
+This repo (`krabshackgames/krabshackgames.github.io`) now only serves a redirect, so older links keep working:
 
-## Before it goes public
-1. Done: `og:image`, `og:url` and canonical point at https://krabshackgames.github.io/.
-2. `404.html` home link is `/`, which is right for the root user site.
-3. Colony Golf GitHub link points at the krabshackgames org (public repo).
+- `index.html` redirects to https://krabshackstudios.github.io/ (meta refresh + JavaScript, with a clickable fallback link). Query strings and `#section` links are kept.
+- `404.html` redirects any old deep link to the same path on https://krabshackstudios.github.io/, keeping the query string and `#section`.
 
-## Rules this site follows
-Studio name is "Krab Shack Studios" (the umbrella brand); "Krab Shack Games" is the games label under it. Founder is just "Krab". No real name, last name, location, or personal social handles. No stats we can't verify. Only link public pages (no private drafts).
+The earlier site files are kept in this repo's git history.
